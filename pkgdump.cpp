@@ -2,7 +2,7 @@
 //  PKGDUMP - Dumps the contents of Newton Packages
 // ======================================================================
 //  Created: 03/04/1998
-//  Revised: 03/04/1998
+//  Revised: 03/25/2001
 //   Author: Robert J. Sundling
 // ======================================================================
 //  Copyright (c) Robert J. Sundling.  This document is protected under
@@ -1167,7 +1167,8 @@ public:
 	{
 		Array *a = StrongCast::Array(Map);
 
-		for (int i = 1; i < numSlots(); i++)
+		// Bug fix March 25, 2001 -- this had been <, not <=
+		for (int i = 1; i <= numSlots(); i++)
 		{
 			char *s = a->slotNumber(i);
 			printf(" %s: ", s);
